@@ -12,6 +12,7 @@ sh install.sh
 2. Allow applications(tmux) to access clipboard: `Settings->General->Selection->Access`
 
 > - In macos, change option key map with `Settings->Profiles->Keys->Left/Right Option key->Esc+`.
+> - If file icons render as `[?]`, run `brew upgrade --cask font-hack-nerd-font` and restart iTerm2.
 
 ### Tmux
 ```bash
@@ -26,6 +27,8 @@ sh install.sh
 cd nvim
 sh install.sh
 ```
+
+> - Requires Neovim >= 0.12 and `tree-sitter-cli`.
 
 ## Usage
 
@@ -252,6 +255,7 @@ D          # trash
 :DiffviewFileHistory path/to/some/directory
 :DiffviewFileHistory include/this and/this :!but/not/this
 :DiffviewFileHistory --range=origin..HEAD
+:DiffviewFileHistory --range=HEAD~4..HEAD --reverse # recent 4 commits, oldest to newest
 :DiffviewFileHistory --range=feat/example-branch
 
 -- Diffview open
@@ -278,10 +282,10 @@ D          # trash
 dx                                                  # Choose none of the versions of the conflict
 ```
 
-- LSP -- [mason](https://github.com/williamboman/mason.nvim), [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
+- LSP -- [mason](https://github.com/mason-org/mason.nvim), [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
 ```
 -- LSP servers, linters and formatters manage
-:Mason                           # opens a graphical status window
+:Mason                           # opens a graphical status window (press U to update all packages)
 :MasonUpdate                     # updates all managed registries
 :MasonInstall <package> ...      # installs/re-installs the provided packages
 :MasonUninstall <package> ...    # uninstalls the provided packages

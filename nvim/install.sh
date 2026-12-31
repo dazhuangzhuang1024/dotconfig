@@ -14,10 +14,15 @@ echo "install ripgrep ..."
 # It is required by telescope live grep
 brew install ripgrep
 
+echo "install tree-sitter-cli ..."
+# Required by nvim-treesitter
+brew install tree-sitter-cli
+
 echo "install packer ..."
 git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim
 
 echo "install config ..."
+mkdir -p ~/.config
 cp -r ./nvim ~/.config/
 
 echo "install plugins ..."

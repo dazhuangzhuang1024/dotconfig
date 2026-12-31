@@ -39,8 +39,8 @@ return require('packer').startup(function(use)
   use 'wbthomason/packer.nvim'
 
   -- LSP manager
-  use { 'williamboman/mason.nvim' } -- portable package manager for LSP servers, DAP servers, linters, and formatters.
-  use { 'williamboman/mason-lspconfig.nvim' } -- automatically install enabled LSP servers in lspconfig
+  use { 'mason-org/mason.nvim' } -- portable package manager for LSP servers, DAP servers, linters, and formatters.
+  use { 'mason-org/mason-lspconfig.nvim' } -- automatically install enabled LSP servers in lspconfig
   use { 'neovim/nvim-lspconfig' } -- LSP client config for different servers
 
   -- Add hooks to LSP to support Linter && Formatter
@@ -76,17 +76,15 @@ return require('packer').startup(function(use)
   -- Treesitter-integration
   use {
       'nvim-treesitter/nvim-treesitter',
-      run = function()
-          local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
-          ts_update()
-      end,
+      branch = 'main',
+      run = ':TSUpdate',
       config = [[require('config.nvim-treesitter')]],
   }
 
   -- Finder
   -- fuzzy finder over lists
   use {
-    'nvim-telescope/telescope.nvim', branch = '0.1.x',
+    'nvim-telescope/telescope.nvim', tag = 'v0.2.*',
     requires = {
       'nvim-lua/plenary.nvim',
       -- optional for icon support
@@ -115,7 +113,7 @@ return require('packer').startup(function(use)
   -- Status line
   use {
       'nvim-lualine/lualine.nvim',
-      requires = { 'kyazdani42/nvim-web-devicons', opt = true },
+      requires = { 'nvim-tree/nvim-web-devicons' },
       config = [[require('config.lualine')]],
   }
 

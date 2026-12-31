@@ -3,7 +3,7 @@ brew install --cask iterm2
 
 echo "install nerd fonts ..."
 # https://github.com/ryanoasis/nerd-fonts
-brew install font-hack-nerd-font
+brew install --cask font-hack-nerd-font
 
 echo "install ohmyzsh ..."
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
